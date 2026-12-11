@@ -1,0 +1,933 @@
+\documentclass[letterpaper]{article}   
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+
+\usepackage{setspace}
+
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage[backend=biber,style=apa]{biblatex}
+\usepackage{csquotes}
+
+\bibliography{referencias}
+\defbibheading{bibliography}[\bibname]{%
+\section{#1} %
+\markboth{#1}{#1}}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{Mecánica 2}
+\rhead{Oscar Eduardo García Zea - 24110}
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{amsfonts}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage[spanish]{cleveref}
+\crefname{equation}{la Ec.}{las Ecs.}
+\crefname{table}{el Cuadro}{los Cuadros}
+\crefname{figure}{la Fig.}{las Figs.}
+
+\usepackage{xurl}
+
+\theoremstyle{definition}
+\newtheorem{teorema}{Teorema}
+\newtheorem{definicion}{Definición}
+\newtheorem{propiedad}{Propiedad}
+\begin{document}
+\pagestyle{empty}
+\thispagestyle{fancy}
+
+\numberwithin{equation}{section}
+
+\newcommand{\arctanh}{\operatorname{arctanh}}
+
+\section*{\centering Problema Experimental: Geodésica de un Paraboloide de Revolución}
+
+\begin{abstract}
+    En este experimento se dedujo y comprobó experimentalmente la ecuación de la geodésica de un paraboloide de revolución. Se imprimió un paraboloide con agujeros para poder meter hilo a través de ellos para que, al estirar, se formara la geodésica. El método se validó con un cilindro, con errores menores al 5\%. Para el paraboloide, se utilizaron métodos numéricos para encontrar la curva específica y se obtuvieron valores concordantes, a pesar de errores producidos por el análisis por medio de imágenes, obteniendo 7.00\%, 1.31\% y 2.46\% para la concordancia de puntos y 2.94\%, 2.37\% y 6.52\% para la concardancia de longitudes; para las tres curvas realizadas.
+\end{abstract}
+
+\begin{multicols*}{2}
+
+\section{Introducción}
+
+Una geodésica se define como la trayectoria que minimiza la distancia entre dos puntos en una superficie arbitraria \parencite{marion2004}.
+
+Dado que se trata de un problema de minimización, se puede aplicar el cálculo de variaciones para encontrar la función que representa dicha trayectoria. Es decir, se debe aplicar la ecuación de Euler-Lagrange a un funcional que representa la distancia entre dos puntos arbitrarios en una superficie cualquiera.
+
+En este caso, se quiere hallar la ecuación de una geodésica en un paraboloide de revolución, simularla y comprobarla experimentalmente.
+
+\section{Objetivos}
+
+\begin{itemize}
+    \item General  
+    
+    Obtener y simular el modelo matemático de la geodésica en un paraboloide de revolución y comprobarlo experimentalmente.
+    \item Específicos  
+    \begin{enumerate}
+        \item Deducir la ecuación de la geodésica en un paraboloide de revolución.
+        \item Simular la geodésica en GeoGebra entre dos puntos y obtener la distancia de la curva.
+        \item Diseñar y construir un paraboloide.
+        \item Validar el método con una superficie más conocida y simple.
+        \item Verificar el modelo mediante el método validado y comprobar que se cumpla la ecuación.
+    \end{enumerate}
+\end{itemize}
+
+\section{Marco Teórico}
+\setcounter{equation}{0}
+
+\textcite{marion2004} indican que el funcional $F$ que minimiza alguna propiedad física debe cumplir con la ecuación de Euler:
+\begin{equation}
+    \label{eq1}
+    \frac{\partial F}{\partial y} - \frac{d}{dx} \left(\frac{\partial F}{\partial y'}\right) = 0
+\end{equation}
+Donde $F=F(y, y'; x)$, $y$ es la variable dependiente y $x$ es la variable independiente. \textcite{aguilar2026} propone encontrar la geodésica de un paraboloide de revolución. La superficie está dada por:
+\begin{equation}
+    \label{eq2}
+    z=a(x^2+y^2)
+\end{equation}
+Donde $a$ es una constante. Como la simetría se definió respecto el eje $z$, se procede con coordenadas cilíndricas:
+\begin{equation}
+    \label{eq3}
+    \begin{split}
+        x &= \rho \cos \varphi \\
+        y &= \rho \sen \varphi \\
+        z &= a \rho ^2
+    \end{split}
+\end{equation}
+Donde $\varphi = \arctan (y/x), \rho^2=x^2+y^3$. Entonces:
+\begin{equation}
+    \label{eq4}
+    dz = \frac{d(a\rho^2)}{d\rho} d\rho = 2a\rho d \rho
+\end{equation}
+El diferencial de longitud en coordenadas cilíndricas es, según \textcite{marion2004}:
+\begin{equation}
+    \label{eq5}
+    ds^2=d\rho^2+\rho^2 d\varphi^2+dz^2
+\end{equation}
+Siguiendo como indica \textcite{aguilar2026}, sustituyendo \cref{eq4} en \cref{eq5}:
+\begin{equation}
+    \label{eq6}
+    dz^2=4a^2\rho^2d\rho^2
+\end{equation}
+\begin{equation}
+    \label{eq7}
+    \begin{split}
+        ds^2 &= d\rho^2+\rho^2d\varphi^2+4a^2\rho^2d\rho^2 = \\
+        &= (1+4a^2\rho^2)d\rho^2+\rho^2d\varphi^2
+    \end{split}
+\end{equation}
+Entonces:
+\begin{equation}
+    \label{eq8}
+    ds=\sqrt{(1+4a^2\rho^2)d\rho^2+\rho^2d\varphi^2 \frac{d\rho^2}{d\rho^2}}
+\end{equation}
+\begin{equation}
+    \label{eq9}
+    ds=\sqrt{(1+4a^2\rho^2)+\rho^2 \varphi'^2}d\rho
+\end{equation}
+Donde $\varphi' = d\varphi / d\rho$. La longitud total es:
+\begin{equation}
+    \label{eq10}
+    L=\int_{l}ds = \int_{P_1}^{P_2} \sqrt{(1+4a^2\rho^2)+\rho^2 \varphi'^2}d\rho
+\end{equation}
+Se identifica el funcional $F(\varphi, \varphi'; \rho)$:
+\begin{equation}
+    \label{eq11}
+    F(\varphi, \varphi';\rho)=\sqrt{(1+4a^2\rho^2)+\rho^2 \varphi'^2}
+\end{equation}
+Aplicando \cref{eq1}:
+\begin{equation}
+    \label{eq12}
+    \frac{\partial F}{\partial \varphi} - \frac{d}{d\rho} \left(\frac{\partial F}{\partial \varphi'}\right) = 0
+\end{equation}
+Como $F$ no depende de $\varphi$ ($\varphi$ es cíclica), $\partial F / \partial \varphi = 0$. Entonces:
+\begin{equation}
+    \label{eq13}
+    \frac{d}{d\rho} \left(\frac{\partial F}{\partial \varphi'}\right) = 0 \Rightarrow \frac{\partial F}{\partial \varphi'} = C
+\end{equation}
+Donde $C$ es una constante. Entonces, de \cref{eq11}:
+\begin{equation}
+    \label{eq14}
+    \frac{\partial F}{\partial \varphi'} = \frac{\rho^2 \varphi'}{\sqrt{(1+4a^2\rho^2)+\rho^2 \varphi'^2}}=\frac{\rho^2 \varphi'}{F}
+\end{equation}
+Igualando \cref{eq13,eq14}:
+\begin{equation}
+    \label{eq15}
+    \frac{\rho^2 \varphi'}{F}=C \Rightarrow \varphi ' = \frac{CF}{\rho^2}
+\end{equation}
+Sustituyendo \cref{eq11} en \cref{eq15}:
+\begin{equation}
+    \label{eq16}
+    \varphi'=\frac{C\sqrt{(1+4a^2\rho^2)+\rho^2 \varphi'^2}}{\rho^2}
+\end{equation}
+Ahora, se despeja $\varphi'$ y se resuelve la ecuación diferencial resultante:
+\begin{equation}
+    \label{eq17}
+    \begin{split}
+        \varphi'^2 &= \frac{C^2[(1+4a^2\rho^2)+\rho^2 \varphi'^2]}{\rho^4} \\
+        \varphi'^2 \rho^4 &= C^2(1+4a^2\rho^2)+C^2\rho^2\varphi'^2 \\
+        \varphi'^2 \rho^4 &- C^2\rho^2\varphi'^2 = C^2(1+4a^2\rho^2) \\
+        \varphi'^2(\rho^4 &- C^2\rho^2) = C^2(1+4a^2\rho^2)
+    \end{split}
+\end{equation}
+Entonces:
+\begin{equation}
+    \label{eq18}
+    \varphi'^2 = \frac{C^2(1+4a^2\rho^2)}{\rho^2(\rho^2-C^2)}
+\end{equation}
+Luego se procede a resolver la ecuación diferencial. \textcite{aguilar2026} indica que el resultado es:
+\begin{equation}
+    \label{eq19}
+    \begin{split}
+        \varphi (\rho) &= \varphi_0 \pm \left[ \arcsen \left(\frac{\sqrt{\rho^2-C^2}}{\rho \sqrt{1+4a^2C^2}}\right) + \right. \\
+        &\quad \left. + 2aC \operatorname{arctanh} \left(\frac{2a\sqrt{\rho^2-C^2}}{\sqrt{1+4a^2\rho^2}}\right) \right]
+    \end{split}
+\end{equation}
+
+\section{Metodología}
+
+\subsection{Materiales}
+
+\begin{multicols*}{2}
+    \begin{itemize}[noitemsep, topsep=0pt]
+        \footnotesize
+        \item Impresora 3D
+        \item Filamento PLA
+        \item Software Inventor
+        \item Software Bambu Studio
+        \item Software Tracker
+        \item Hoja de Cálculo
+        \item GeoGebra
+        \item Editor de imágenes
+        \item Cámara
+        \item Hilo
+        \item Tape transparente
+        \item Marcador
+        \item Cilindro de cartón
+    \end{itemize}    
+\end{multicols*}
+
+\subsection{Procedimiento}
+
+\begin{enumerate}
+    \item Deducir la ecuación de la geodésica en base a \cref{eq18}.
+    \item Diseñar y construir el paraboloide de revolución.
+    \item Caracterizar el paraboloide.
+    \item Simular el paraboloide con sus geodésicas.
+    \item Validar el método con un cilindro.
+    \item Utilizar el método para comprobar las geodésicas del paraboloide.
+\end{enumerate}
+
+\subsection{Método para medir geodésicas}
+
+En este experimento, se propone el siguiente método:
+
+\begin{enumerate}
+    \item Escoger una superficie de revolución.
+    \item Identificar y hacer marcas de distintos valores de $\phi$, para faciliar la medición por fotografía.
+    \item Escoger dos puntos cualquiera de la superficie y realizar un agujero en cada uno.
+    \item Desde el interior de la superficie, pasar hilo en uno de los agujeros y meterlo en el segundo.
+    \item Jalar el hilo desde ambos extremos hasta que esté totalmente tenso, minimizando la distancia.
+    \item Fijar por dentro ambos extremos con tape.
+    \item Fotografiar la superficie de forma isométrica.
+    \item Realizar dos marcas en los extremos del hilo sobre la superficie.
+    \item Con Tracker, realizar las mediciones de los puntos correspondientes.
+    \item Verificar que los puntos cumplan la ecuación de la geodésica.
+    \item Medir la distancia entre ambas marcas del hilo, fijándolo recto con tape en una superficie plana.
+\end{enumerate}
+
+\section{Resultados}
+
+\setcounter{equation}{0}
+
+En Anexos, se puede visualizar la deducción de la ecuación de la geodésica. Posteriormente, se diseñó en Inventor un paraboloide, mediante la realización de un sketch parabólico con un grosor de 0.5 cm y revolucionarlo respecto el eje $z$. Se hicieron 30 marcas a través de todo el paraboloide, separadas a ángulos iguales. Es decir, las marcas representan 12°. Luego se realizaron 4 agujeros distanciados 1.5 cm en $z$ (medidos desde la apertura) para 6 valores distintos de $\phi$. 
+Con todo eso, el paraboloide se exportó a .stl para poder ser admitido en Bambu Studio y poder imprimirlo con PLA. Se utilizó el laboratorio D-Hive en la UVG. Dado que se conoce la expresión que define la parábola, se puede caracterizar directamente:
+\begin{equation}
+    \label{caracterizaciónParaboloide}
+    \begin{split}
+        &P(\rho, \varphi)=\left\{\begin{aligned}
+            &x=\rho\cos\varphi \\
+            &y=\rho \sen\varphi \\
+            &z=32\rho^2
+        \end{aligned}\right. , \\ &0\leq\rho\leq 0.05 \text{ m}, \quad 0\leq\varphi\leq 2\pi       
+    \end{split}
+\end{equation}
+Para validar el método, se utilizó un cilindro con ecuación:
+\begin{equation}
+    \label{ecuaciónCilindro}
+    \begin{split}        
+        &C(\varphi, z)=\left\{\begin{aligned}
+            &x=(2.43\times 10^{-2})\cos\varphi \\
+            &y=(2.43\times10^{-2}) \sen\varphi \\
+            &z=z
+        \end{aligned}\right. \\ &0\leq z\leq 10.29\times 10^{-2} \text{ m}, \quad 0\leq\varphi\leq 2\pi
+    \end{split}
+\end{equation}
+La ecuación de la geodésica del cilindro es:
+\begin{equation}
+    \label{geodésicaCilindro}
+    z(\varphi)=z_0 + a\varphi
+\end{equation}
+\parencite{aguilar2026}. Donde $a$ representa el cambio en $z$ respecto el cambio en $\varphi$. Utilizando como puntos inicial y final a $(8 cm, 0)$ y $(2 cm, \pi/2)$, respectivamente, se obtiene:
+\begin{equation}
+    \label{constanteA}
+    a=\frac{\Delta z}{\Delta \varphi} = \frac{z_1-z_0}{\varphi_1-\varphi_0}=-0.0382
+\end{equation}
+Entonces, la geodésica entre esos dos puntos es:
+\begin{equation}
+    \label{geodésicaValdación}
+    z(\varphi) = 8\times 10^{-2} - 0.0382\varphi, \quad 0\leq\varphi\leq\pi/2
+\end{equation}
+Midiendo con regla para ciertos valores de $\varphi$ la altura $z$, y comparándolos con los valores dados por la ecuación, se obtuvo:
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Comparación entre valores teóricos y experimentales de los puntos de la geodésica del cilindro.}
+    \label{tablaValidación}
+    \begin{tabular}{cccc}
+        \toprule
+        Ángulo (rad) & $z_{\text{teórico}}$ (cm) & $z_{\text{exp}}$ (cm) & $\%_{\text{error}}$ (\%) \\
+        \midrule
+        $\pi/12$ & 7.00 & 6.79 & 3.00 \\
+        $\pi/6$ & 6.00 & 5.88 & 2.00 \\
+        $\pi/4$ & 5.00 & 5.04 & 0.80 \\
+        $\pi/3$ & 4.00 & 4.05 & 1.25 \\
+        $5\pi/12$ & 3.00 & 3.01 & 0.33 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Y las distancias obtenidas fueron las siguientes:
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Comparación entre el valor teórico y experimental de la longitud de la geodésica del cilindro.}
+    \label{tablaValidaciónDistancia}
+    \begin{tabular}{ccc}
+        \toprule
+        $d_{\text{teórico}}$ (cm) & $d_{\text{exp}}$ (cm) & $\%_{\text{error}}$ (\%) \\
+        \midrule
+        7.11 & 7.03 & 1.12 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Obteniendo resultados exitosos que validan el método, por lo cual se procedio a aplicarlo al paraboloide a tres geodésicas distintas.
+Se escogieron los siguientes puntos iniciales y finales $(\rho, \varphi)$:
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Puntos iniciales y finales de las geodésicas escogidas $(\rho, \varphi)$.}
+    \label{puntosGeodésicas}
+    \begin{tabular}{ccc}
+        \toprule
+        No. & Inicial ($\rho$ (cm), $\varphi$ (rad)) & Final ($\rho$ (cm), $\varphi$ (rad)) \\
+        \midrule
+        1 & (4.50, 0) & (2.50, $2\pi/3$) \\
+        2 & (4.50, 0) & (2.50, $\pi/3$) \\
+        3 & (4.00, 0) & (3.30, $\pi/3$) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Se graficaron las geodésicas en GeoGebra. El paraboloide resulta ser una tarea sencilla, sin embargo, la geodésica es difícil de graficar.
+La diferencia de graficación respecto la geodésica del cilindro es la constante $a$ o, para el paraboloide, la constante $C$.
+La primera es físicamente conocida, pero la segunda no es algo trivial. No basta con conocer los puntos iniciales y finales, ya que el despeje no es directo, por lo que se requieren de métodos numéricos para encontrar su valor. Estos métodos fueron solicitados a la inteligencia artificial Chat GPT, la cual brindó el archivo de GeoGebra corregido y listo para pedir solamente los puntos iniciales y finales. La conversación se encuentra en los Anexos Digitales.
+A continuación, se presentan las geodésicas simuladas:
+
+\begin{figure}[H]
+    \label{paraboloide1}
+    \centering
+    \includegraphics[width=0.65\linewidth]{paraboloide3.jpg}
+    \caption{Paraboloide con la primer geodésica simulada.}
+\end{figure}
+\begin{figure}[H]
+    \label{paraboloide2}
+    \centering
+    \includegraphics[width=0.65\linewidth]{paraboloide2.jpg}
+    \caption{Paraboloide con la segunda geodésica simulada.}
+\end{figure}
+\begin{figure}[H]
+    \label{paraboloide3}
+    \centering
+    \includegraphics[width=0.65\linewidth]{paraboloide1.jpg}
+    \caption{Paraboloide con la tercer geodésica simulada.}
+\end{figure}
+Posteriormente, se colocó el hilo en el paraboloide y se fotografió desde arriba, como se muestra:
+\begin{figure}[H]
+    \label{geodesicaExp1}
+    \centering
+    \includegraphics[width=0.7\linewidth]{geodesicaExp1.png}
+    \caption{Paraboloide con la primer geodésica.}
+\end{figure}
+\begin{figure}[H]
+    \label{geodesicaExp2}
+    \centering
+    \includegraphics[width=0.7\linewidth]{geodesicaExp2.png}
+    \caption{Paraboloide con la segunda geodésica.}
+\end{figure}
+\begin{figure}[H]
+    \label{geodesicaExp3}
+    \centering
+    \includegraphics[width=0.7\linewidth]{geodesicaExp3.png}
+    \caption{Paraboloide con la tercer geodésica.}
+\end{figure}
+Los resultados obtenidos se muestras a continuación:
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Comparación entre valores teóricos y experimentales de los puntos para la primera geodésica.}
+    \label{tablaParaboloide1}
+    \begin{tabularx}{\linewidth}{c c c c c}
+        \toprule
+        $\varphi$ (rad) & $\rho_{\text{teo}}$ (cm) & $\rho_{\text{exp}}$ (cm) & $\Delta\rho_{\text{exp}}/\rho_{\text{exp}}$ (\%) & $\%_{\text{error}}$ \\
+        \midrule
+        0.209 & 2.52 & 2.70 & 4.00 & 7.09 \\
+        0.419 & 2.59 & 2.79 & 3.87 & 7.83 \\
+        0.628 & 2.68 & 2.90 & 3.72 & 8.16 \\
+        0.838 & 2.78 & 3.05 & 3.54 & 9.50 \\
+        1.047 & 2.97 & 3.22 & 3.36 & 8.15 \\
+        1.257 & 3.16 & 3.43 & 3.15 & 8.71 \\
+        1.466 & 3.41 & 3.66 & 2.95 & 7.38 \\
+        1.676 & 3.73 & 3.95 & 2.74 & 5.87 \\
+        1.885 & 4.08 & 4.28 & 2.53 & 4.77 \\
+        2.094 & 4.50 & 4.61 & 2.34 & 2.51 \\
+        \bottomrule
+        \multicolumn{4}{c}{Promedio} & 7.00 \\
+    \end{tabularx}
+\end{table}
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Comparación entre valores teóricos y experimentales de los puntos para la segunda geodésica.}
+    \label{tablaParaboloide2}
+    \begin{tabularx}{\linewidth}{c c c c c}
+        \toprule
+        $\varphi$ (rad) & $\rho_{\text{teo}}$ (cm) & $\rho_{\text{exp}}$ (cm) & $\Delta\rho_{\text{exp}}/\rho_{\text{exp}}$ (\%) & $\%_{\text{error}}$ \\
+        \midrule
+        0.209 & 2.75 & 2.80 & 3.86 & 1.65 \\
+        0.419 & 3.05 & 3.14 & 3.44 & 2.71 \\
+        0.628 & 3.48 & 3.52 & 3.07 & 0.93 \\
+        0.838 & 3.95 & 3.98 & 2.71 & 0.78 \\
+        1.047 & 4.50 & 4.52 & 2.39 & 0.51 \\
+        \bottomrule
+        \multicolumn{4}{c}{Promedio} & 1.31 \\
+    \end{tabularx}
+\end{table}
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Comparación entre valores teóricos y experimentales de los puntos para la tercera geodésica.}
+    \label{tablaParaboloide3}
+    \begin{tabularx}{\linewidth}{c c c c c}
+        \toprule
+        $\varphi$ (rad) & $\rho_{\text{teo}}$ (cm) & $\rho_{\text{exp}}$ (cm) & $\Delta\rho_{\text{exp}}/\rho_{\text{exp}}$ (\%) & $\%_{\text{error}}$ \\
+        \midrule
+        0.209 & 3.38 & 3.47 & 3.20 & 2.61 \\
+        0.419 & 3.49 & 3.58 & 3.10 & 2.41 \\
+        0.628 & 3.63 & 3.72 & 2.99 & 2.38 \\
+        0.838 & 3.80 & 3.89 & 2.85 & 2.50 \\
+        1.047 & 4.00 & 4.10 & 2.71 & 2.43 \\
+        \bottomrule
+        \multicolumn{4}{c}{Promedio} & 2.46 \\
+    \end{tabularx}
+\end{table}
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Comparación entre el valor teórico y experimental de las longitudes de las geodésicas.}
+    \label{tablaDistanciasParaboloide}
+    \begin{tabularx}{\linewidth}{ccccc}
+        \toprule
+        No. & $d_{\text{teo}}$ (cm) & $d_{\text{exp}}$ (cm) & $\Delta d_{\text{exp}}/d_{\text{exp}}$ (\%) & $\%_{\text{error}}$ (\%) \\
+        \midrule
+        1 & 8.49 & 8.24 & 1.09 & 2.94 \\
+        2 & 6.07 & 5.93 & 1.51 & 2.37 \\
+        3 & 4.17 & 3.90 & 2.29 & 6.52 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\begin{figure}[H]
+    \label{residuos}
+    \centering
+    \includegraphics[width=0.8\linewidth]{residuos.png}
+    \caption{Residuos obtenidos de las mediciones.}
+\end{figure}
+
+\section{Discusión}
+
+Como se vio en la sección de Resultados, se logró deducir la ecuación de la geodésica, y el método resultó exitoso, dados los errores presentados en \cref{tablaValidación,tablaValidaciónDistancia},
+los cuales son menores al 5\%. Esto debido al material del cilindro, el cual era cartón, que es bastante flexible, por lo que no se tenía un cilindro perfecto y al estirar la cuerda se podía deformar levemente. Aún así, los valores fueron bastante cercanos a lo esperado.
+
+No obstante, para el paraboloide se obtuvieron errores que superan el 5\% en la primer geodésica, como se ve en \cref{tablaParaboloide1,tablaDistanciasParaboloide}.
+Además de eso, se observa en \cref{residuos} que todos los residuos son positivos, por lo que hay un error sistemático en la medición.
+Para eso, es importante mencionar la forma de medición. Para el cilindro, la medición fue directamente con una regla, y se observa en \cref{tablaValidaciónDistancia} que hay valores mayores y menores que los teóricos.
+Por otro lado, las mediciones del paraboloide se hicieron tomando una fotografía desde una vista superior y midiendo $\rho$ en Tracker. Pero esta forma tiene dos características importantes.
+
+Lo primero es la fotografía. Aunque la imagen pareciera ser una proyección en un plano horizontal, las proporciones varían ligeramente.
+Además, la vara de calibración se colocó en el suelo, haciendo que las medidas para otras alturas estuvieran calibradas como si estuvieran en el suelo, lo cual no es cierto.
+Esto se puede apreciar de mejor forma en las siguientes imágenes, que son una superoposición de la vista frontal de la simulación y del paraboloide físico (ambas a la misma escala, para notar la diferencia):
+
+\begin{figure}[H]
+    \label{comparacion1}
+    \centering
+    \includegraphics[width=0.7\linewidth]{comparacion1.png}
+    \caption{Comparación de la primer geodésica.}
+\end{figure}
+\begin{figure}[H]
+    \label{comparacion2}
+    \centering
+    \includegraphics[width=0.7\linewidth]{comparacion2.png}
+    \caption{Comparación de la segunda geodésica.}
+\end{figure}
+\begin{figure}[H]
+    \label{comparacion3}
+    \centering
+    \includegraphics[width=0.7\linewidth]{comparacion3.png}
+    \caption{Comparación de la tercer geodésica.}
+\end{figure}
+
+Además, la mediciónen Tracker introduce una incertidumbre relativa comparable con los errores obtenidos. Esta se obtuvo mediante la vara de calibración, obteniendo la relación de metros por pixel para cada imagen. Luego, se determinó el grosor de la cuerda en pixeles (asumiéndolo constante, por simplicidad). Para una medición, la incertumbre sería la mitad del grosor multiplicado por la relación obtenida.
+Esto no significa que una mejor forma de medición reduzca el error, solamente disminuiría la dispersión, pero el error sistemático permanecería. No obstante, se recomienda hacer marcas para distintos valores de $\rho$, además de las marcas angulares.
+En futuros experimentos, si se mejora la forma de medición, los resultados serían más apegados a la teoría. No obstante, los errores están en un rango aceptable dadas las explicaciones anteriores.
+
+\section{Conclusiones}
+
+\begin{enumerate}
+    \item Se logró deducir la ecuación de la geodésica.
+    \item El paraboloide fue diseñado, impreso y caracterizado correctamente.
+    \item El método propuesto resultó exitoso para la comprobación experimental de la ecuación teórica.
+    \item Los errores obtenidos se deben a la fotografía y forma de medición, recomendando mejorar ambas para disminuir dispersión y aumentar exactitud.
+\end{enumerate}
+
+\printbibliography[title=Referencias]
+
+\section{Anexos}
+\setcounter{equation}{0}
+
+\noindent \textbf{Deducción de \cref{eq19}}
+
+\noindent Partiendo de \cref{eq18}:
+\begin{equation}
+    \label{eqA1}
+    \varphi'^2 = \frac{C^2(1+4a^2\rho^2)}{\rho^2(\rho^2-C^2)}    
+\end{equation}
+Entonces:
+\begin{equation}
+    \label{eqA2}
+    \varphi'=\pm \frac{C}{\rho} \sqrt{\frac{1+4a^2\rho^2}{\rho^2-C^2}}
+\end{equation}
+Como $\varphi' = d\varphi / d\rho$:
+\begin{equation}
+    \label{eqA3}
+    \varphi = \pm C \int \frac{1}{\rho} \sqrt{\frac{1+4a^2\rho^2}{\rho^2-C^2}} d\rho
+\end{equation}
+Sea:
+\begin{equation}
+    \label{eqA4}
+    \rho=\frac{\tan \theta}{2a} \Rightarrow d\rho = \frac{\sec^2 \theta d\theta}{2a}
+\end{equation}
+Sustituyendo en \cref{eqA3}:
+\begin{equation}
+    \label{eqA5}
+    \varphi = \pm C \int \frac{2a}{\tan \theta} \sqrt{\frac{1+\tan^2 \theta}{\tan^2 \theta / 4a^2-C^2}} \frac{\sec^2 \theta}{2a} d\theta
+\end{equation}
+\begin{equation}
+    \label{eqA6}
+    \varphi = \pm C \int \frac{\sec^2 \theta}{\tan \theta} \sec \theta \sqrt{\frac{4a^2}{\tan^2 \theta - 4a^2C^2}} d\theta
+\end{equation}
+\begin{equation}
+    \label{eqA7}
+    \varphi = \pm 2aC \int \frac{\sec^3 \theta}{\tan \theta} \sqrt{\frac{1}{\tan^2 \theta-4a^2C^2}} d\theta
+\end{equation}
+Sea:
+\begin{equation}
+    \label{eqA8}
+    \begin{split}
+        \tan\theta &= 2aC \sec \alpha \\ \Rightarrow d(\tan \theta) = \sec^2 \theta d\theta &= 2aC \sec \alpha \tan \alpha d\alpha
+    \end{split}
+\end{equation}
+Sustituyendo en \cref{eqA7}:
+\begin{equation}
+    \label{eqA9}
+    \begin{split}
+        \varphi = &\pm 2aC \int \frac{2aC\sec \alpha \tan \alpha}{2aC \sec \alpha} \cdot \\ &\cdot \sqrt{\frac{1+4a^2C^2\sec^2 \alpha}{4a^2C^2\sec^2 \alpha - 4a^2C^2}} d\alpha
+    \end{split}
+\end{equation}
+\begin{equation}
+    \label{eqA10}
+    \varphi = \pm 2aC \int \frac{\tan \alpha}{2aC} \sqrt{\frac{1+4a^2C^2 \sec^2 \alpha}{\tan^2 \alpha}} d\alpha
+\end{equation}
+\begin{equation}
+    \label{eqA11}
+    \varphi = \pm \int \sqrt{1+4a^2C^2 \sec^2 \alpha} d\alpha
+\end{equation}
+\begin{equation}
+    \label{eaA12}
+    \varphi = \pm \int \sqrt{1+4a^2C^2(1+\tan^2 \alpha)} d\alpha
+\end{equation}
+\begin{equation}
+    \label{eqA13}
+    \varphi = \pm \int \sqrt{1+4a^2C^2+4a^2C^2\tan^2 \alpha} \cdot \frac{\sec^2 \alpha}{\sec^2 \alpha} d\alpha
+\end{equation}
+Sea:
+\begin{equation}
+    \label{eqA14}
+    u=2aC \tan \alpha \Rightarrow du = 2aC \sec^2 \alpha d\alpha
+\end{equation}
+Sustituyendo en \cref{eqA13}:
+\begin{equation}
+    \label{eqA15}
+    \varphi = \pm \int \frac{\sqrt{1+4a^2C^2}}{2aC(1+\tan^2 \alpha)} du
+\end{equation}
+\begin{equation}
+    \label{eqA16}
+    \varphi = \pm \frac{1}{2aC} \int \frac{\sqrt{1+4a^2C^2+u^2}}{1+(u/2aC)^2} du
+\end{equation}
+\begin{equation}
+    \label{eqA17}
+    \varphi = \pm \frac{1}{2aC} \int \frac{4a^2C^2\sqrt{1+4a^2C^2+u^2}}{4a^2C^2+u^2} du
+\end{equation}
+\begin{equation}
+    \label{eqA18}
+    \varphi = \pm 2aC \int \frac{\sqrt{1+4a^2C^2+u^2}}{4a^2C^2+u^2}du
+\end{equation}
+Sea:
+\begin{equation}
+    \label{eqA19}
+    \begin{split}
+        u &= \sqrt{1+4a^2C^2} \tan \beta \\ \Rightarrow du &= \sqrt{1+4a^2C^2} \sec^2\beta d\beta
+    \end{split}
+\end{equation}
+Sustituyendo en \cref{eqA18}:
+\begin{equation}
+    \label{eqA20}
+    \begin{split}
+        \varphi = &\pm \int \frac{\sqrt{1+4a^2C^2+(1+4a^2C^2)\tan^2 \beta}}{4a^2C^2(1+\tan^2 \beta)+\tan^2 \beta} \cdot \\
+        &\cdot \sqrt{1+4a^2C^2} \sec^2 \beta d\beta
+    \end{split}
+\end{equation}
+\begin{equation}
+    \label{eqA21}
+    \begin{split}
+        \varphi = &\pm 2aC \int \frac{\sqrt{(1+4a^2C^2)(1+\tan^2\beta)}}{4a^2C^2(1+\tan^2\beta)+\tan^2\beta} \cdot \\
+        &\cdot \sqrt{1+4a^2C^2} \sec^2 \beta d\beta
+    \end{split}
+\end{equation}
+\begin{equation}
+    \label{eqA22}
+    \varphi = \pm 2aC \int \frac{(1+4a^2C^2)\sec^3\beta d\beta}{4a^2C^2\sec^2\beta+\tan^2\beta}
+\end{equation}
+\begin{equation}
+    \label{eqA23}
+    \begin{split}
+        \varphi = &\pm 2aC(1+4a^2C^2) \cdot \\ &\cdot \int \frac{\sec^3\beta d\beta}{4a^2C^2\sec^2\beta+\tan^2\beta}
+    \end{split}
+\end{equation}
+\begin{equation}
+    \label{eqA24}
+    \begin{split}
+        \varphi = &\pm 2aC(1+4a^2C^2) \cdot \\ &\cdot \int \frac{\sec^3\beta d\beta}{4a^2C^2\sec^2\beta+\sec^2\beta-1}
+    \end{split}
+\end{equation}
+\begin{equation}
+    \label{eqA25}
+    \begin{split}
+        \varphi = &\pm 2aC(1+4a^2C^2) \cdot \\ &\cdot \int \frac{\sec^3\beta d\beta}{\sec^2\beta(4a^2C^2+1-\cos^2\beta)}
+    \end{split}
+\end{equation}
+\begin{equation}
+    \label{eqA26}
+    \varphi = \pm 2aC(1+4a^2C^2) \int \frac{\sec\beta d\beta}{4a^2C^2+1-\cos^2\beta}
+\end{equation}
+\begin{equation}
+    \label{eqA27}
+    \varphi = \pm 2aC(1+4a^2C^2)\int \frac{d\beta}{\cos\beta(4a^2C^2+\sen^2\beta)}
+\end{equation}
+\begin{equation}
+    \label{eqA28}
+    \varphi = \pm 2aC(1+4a^2C^2)\int \frac{\cos \beta d\beta}{\cos^2\beta(4a^2C^2+\sen^2\beta)}
+\end{equation}
+Sea:
+\begin{equation}
+    \label{eqA29}
+    \begin{split}
+        \sen\beta &= 2aC\tan\gamma \\ \Rightarrow d(\sen\beta) &= \cos\beta d\beta = 2aC\sec^2\gamma d\gamma
+    \end{split}
+\end{equation}
+Sustituyendo en \cref{eqA28}:
+\begin{equation}
+    \label{eqA30}
+    \begin{split}
+        \varphi = &\pm 2aC(1+4a^2C^2) \cdot \\
+        &\cdot \int \frac{2aC\sec^2\gamma d\gamma}{(1-4a^2C^2\tan^2\gamma)(4a^2C^2\sec^2\gamma)}
+    \end{split}
+\end{equation}
+\begin{equation}
+    \label{eqA31}
+    \varphi=\pm(1+4a^2C^2)\int \frac{d\gamma}{1-4a^2C^2\tan^2\gamma}
+\end{equation}
+\begin{equation}
+    \label{eqA32}
+    \begin{split}
+        \varphi &= \pm(1+4a^2C^2) \cdot \\ &\cdot \int\frac{d\gamma}{(1+2aC\tan\gamma)(1-2aC\tan\gamma)}
+    \end{split}
+\end{equation}
+Aplicando fracciones parciales:
+\begin{equation}
+    \label{eqA33}
+    \begin{split}
+        &\frac{1}{(1+2aC\tan\gamma)(1-2aC\tan\gamma)}= \\ &= \frac{A}{1+2aC\tan\gamma}+\frac{B}{1-2aC\tan\gamma}
+    \end{split}
+\end{equation}
+Entonces:
+\begin{equation}
+    \label{eqA34}
+    1=A-2AaC\tan\gamma+B+2BaC\tan\gamma
+\end{equation}
+\begin{equation}
+    \label{eqA35}
+    1=A+B-2aC\tan\gamma(A-B)
+\end{equation}
+Obteniendo:
+\begin{equation}
+    \label{eqA36}
+    \left\{\begin{aligned}
+        A+B=1 \\
+        A-B=0
+    \end{aligned}\right.
+\end{equation}
+Cuya solución es:
+\begin{equation}
+    \label{eqA37}
+    A=B=\frac{1}{2}
+\end{equation}
+Sustituyendo en \cref{eqA32}:
+\begin{equation}
+    \label{eqA38}
+    \begin{split}
+        \varphi = \pm (1+4a^2C^2) &\int \left[\frac{1}{2(1+2aC\tan\gamma)} \right. \\ &\left. +\frac{1}{2(1-2aC\tan\gamma)}\right]d\gamma
+    \end{split}
+\end{equation}
+\begin{equation}
+    \label{eqA39}
+    \begin{split}
+        \varphi = \pm \frac{1+4a^2C^2}{2} &\int \left[\frac{1}{(1+2aC\tan\gamma)} \right. \\ &\left. +\frac{1}{(1-2aC\tan\gamma)}\right]d\gamma
+    \end{split}
+\end{equation}
+Tomando la primera integral:
+\begin{equation}
+    \label{eqA40}
+    \int \frac{d\gamma}{1+2aC\tan\gamma}
+\end{equation}
+Sea:
+\begin{equation}
+    \label{eqA41}
+    v=2aC\tan\gamma \Rightarrow dv=2aC\sec^2\gamma d\gamma
+\end{equation}
+Sustituyendo en \cref{eqA40}:
+\begin{equation}
+    \label{eqA42}
+    \int \frac{\sec^2\gamma d\gamma}{\sec^2\gamma(1+2aC\tan\gamma)}
+\end{equation}
+\begin{equation}
+    \label{eqA43}
+    \frac{1}{2aC} \int \frac{dv}{(1+v^2/4a^2C^2)(1+v)}
+\end{equation}
+\begin{equation}
+    \label{eqA44}
+    \frac{1}{2aC} \int \frac{4a^2C^2dv}{(4a^2C^2+v^2)(1+v)}
+\end{equation}
+\begin{equation}
+    \label{eqA45}
+    2aC\int\frac{dv}{(4a^2C^2+v^2)(1+v)}
+\end{equation}
+Aplicando nuevamente fracciones parciales:
+\begin{equation}
+    \label{eqA46}
+    \frac{1}{(4a^2C^2+v^2)(1+v)} = \frac{Av+B}{4a^2C^2+v^2}+\frac{D}{1+v}
+\end{equation}
+Entonces:
+\begin{equation}
+    \label{eqA47}
+    1=Av+Av^2+B+Bv+4a^2C^2D+Dv^2
+\end{equation}
+Obteniendo:
+\begin{equation}
+    \label{eqA48}
+    \left\{\begin{aligned}
+        B+4a^2C^2D=1 \\
+        A+B=0 \\
+        A+D=0
+    \end{aligned}\right.
+\end{equation}
+Cuya solución es:
+\begin{equation}
+    \label{eqA49}
+    -A=B=D=\frac{1}{1+4a^2C^2}
+\end{equation}
+Sustituyendo en \cref{eqA45}:
+\begin{equation}
+    \label{eqA50}
+    \begin{split}
+        2aC &\int \left[\frac{1-v}{(1+4a^2C^2)(v^2+4a^2C^2)}+\right. \\ &\left. +\frac{1}{(1+4a^2C^2)(1+v)}\right] dv
+    \end{split}
+\end{equation}
+\begin{equation}
+    \label{eqA51}
+    \begin{split}
+        &\frac{2aC}{1+4a^2C^2} \left[\int \frac{dv}{v^2+4a^2C^2} - \right. \\ &\left. -\int\frac{vdv}{v^2+4a^2C^2}+\int\frac{dv}{1+v}\right]
+    \end{split}
+\end{equation}
+Las cuales son integrales ya conocidas:
+\begin{equation}
+    \label{eqA52}
+    \begin{split}
+        &\frac{2aC}{1+4a^2C^2} \left[\int \frac{1}{2aC} \arctan \left(\frac{v}{2aC}\right) - \right. \\ &\left. - \frac{1}{2} \ln |v^2+4a^2C^2| + \ln|1+v|\right] + K_1
+    \end{split}
+\end{equation}
+El lector puede fácilmente verificar que la segunda integral de \cref{eqA39} da como resultado:
+\begin{equation}
+    \label{eqA53}
+    \begin{split}
+        &\frac{2aC}{1+4a^2C^2} \left[\int \frac{1}{2aC} \arctan \left(\frac{v}{2aC}\right) + \right. \\ &\left. + \frac{1}{2} \ln |v^2+4a^2C^2| - \ln|1-v|\right] + K_2
+    \end{split}
+\end{equation}
+Sustituyendo \cref{eqA52,eqA53} en \cref{eqA39}:
+\begin{equation}
+    \label{eqA54}
+    \begin{split}
+        \varphi &= \varphi_0 \pm \frac{1+4a^2C^2}{2} \frac{2aC}{1+4a^2C^2} \cdot \\ &\cdot \left[\frac{2}{2aC}\arctan\left(\frac{v}{2aC}\right) + \ln |1+v| - \ln |1-v|\right]
+    \end{split}
+\end{equation}
+\begin{equation}
+    \label{eqA55}
+    \begin{split}
+        \varphi &= \varphi_0 \pm 2aC \left[\frac{1}{2aC} \arctan\left(\frac{v}{2aC}\right) + \right. \\ &\left. + \frac{1}{2} \ln \left|\frac{1+v}{1-v}\right|\right]
+    \end{split}
+\end{equation}
+Por definición:
+\begin{equation}
+    \label{eqA56}
+    \frac{1}{2} \ln \left|\frac{1+v}{1-v}\right| = \arctanh v
+\end{equation}
+Entonces:
+\begin{equation}
+    \label{eqA57}
+    \varphi = \varphi_0 \pm \left[\arctan\left(\frac{v}{2aC}\right)+2aC \arctanh v\right]
+\end{equation}
+Por \cref{eqA41}:
+\begin{equation}
+    \label{eqA58}
+    \begin{split}
+        \varphi &= \varphi_0 \pm \left[\arctan\left(\frac{2aC \tan \gamma}{2aC}\right) + \right. \\ &\left. 2aC \arctanh(2aC\tan\gamma)\right]
+    \end{split}
+\end{equation}
+\begin{equation}
+    \label{eqA59}
+    \varphi = \varphi_0 \pm \left[\gamma +2aC \arctanh (2aC\tan\gamma)\right]
+\end{equation}
+Por \cref{eqA29}:
+\begin{equation}
+    \label{eqA60}
+    \begin{split}
+        \varphi &= \varphi_0 \pm \left[\arctan\left(\frac{\sen \beta}{2aC}\right) + \right. \\ &\left. 2aC \arctanh (\sen\beta)\right]
+    \end{split}
+\end{equation}
+Por \cref{eqA19}:
+\begin{equation}
+    \label{eqA61}
+    \sen\beta=\frac{u}{\sqrt{1+4a^2C^2+u^2}}
+\end{equation}
+Entonces:
+\begin{equation}
+    \label{eqA62}
+    \begin{split}
+        \varphi = \varphi_0 &\pm \left[\arctan \left(\frac{u}{2aC\sqrt{1+4a^2C^2+u^2}}\right) + \right. \\ &\left. + 2aC\arctanh\left(\frac{u}{\sqrt{1+4a^2C^2+u^2}}\right)\right]
+    \end{split}
+\end{equation}
+Por \cref{eqA14}:
+\begin{equation}
+    \label{eqA63}
+    \begin{split}
+        &\varphi = \varphi_0 \pm \left[\arctan\left(\frac{\tan\alpha}{\sqrt{1+4a^2C^2\sec^2\alpha}}\right) + \right. \\ &\left. + 2aC\arctanh\left(\frac{2aC\tan\alpha}{\sqrt{1+4a^2C^2\sec^2\alpha}}\right)\right]
+    \end{split}
+\end{equation}
+Por \cref{eqA8}:
+\begin{equation}
+    \label{eqA64}
+    \tan \alpha = \frac{\sqrt{\tan^2\theta-4a^2C^2}}{2aC}
+\end{equation}
+Entonces:
+\begin{equation}
+    \label{eqA65}
+    \begin{split}
+        \varphi &= \varphi_0 \pm \left[\arctan\left(\frac{\sqrt{\tan^2\theta-4a^2C^2}}{2aC\sec\theta}\right)+\right. \\ &\left. + 2aC\arctanh\left(\frac{\sqrt{\tan^2\theta-4a^2C^2}}{\sec \theta}\right) \right]
+    \end{split}
+\end{equation}
+Por \cref{eqA4}:
+\begin{equation}
+    \label{eqA66}
+    \cos \theta = \frac{1}{\sqrt{1+4a^2\rho^2}}
+\end{equation}
+Entonces:
+\begin{equation}
+    \label{eqA67}
+    \begin{split}
+        \varphi &= \varphi_0 \pm \left[\arctan\left(\frac{\sqrt{4a^2\rho^2-4a^2C^2}}{2aC\sqrt{1+4a^2\rho^2}}\right)+\right. \\ &\left. + 2aC \arctanh\left(\frac{\sqrt{4a^2\rho^2-4a^2C^2}}{\sqrt{1+4a^2\rho^2}}\right)\right]
+    \end{split}
+\end{equation}
+\begin{equation}
+    \label{eqA68}
+    \begin{split}
+        \varphi = \varphi_0 &\pm \left[\arctan\left(\frac{\sqrt{\rho^2-C^2}}{\sqrt{C^2+4a^2C^2\rho^2}}\right) + \right. \\ &\left. + 2aC\arctanh\left(\frac{2a\sqrt{\rho^2-C^2}}{\sqrt{1+4a^2\rho^2}}\right)\right]
+    \end{split}
+\end{equation}
+Sea:
+\begin{equation}
+    \label{eqA69}
+    \begin{split}
+        \tan\delta &= \frac{\sqrt{\rho^2-C^2}}{\sqrt{C^2+4a^2C^2\rho^2}} \\ \Rightarrow \sen\delta &=\frac{\sqrt{\rho^2-C^2}}{\sqrt{\rho^2+4a^2C^2\rho^2}}
+    \end{split}
+\end{equation}
+Sustituyendo en \cref{eqA68}:
+\begin{equation}
+    \label{eqA70}
+    \varphi=\varphi_0\pm\left[\delta+2aC\arctanh\left(\frac{2a\sqrt{\rho^2-C^2}}{\sqrt{1+4a^2\rho^2}}\right)\right]
+\end{equation}
+Entonces:
+\begin{equation}
+    \label{eqA71}
+    \begin{split}
+        \varphi (\rho) &= \varphi_0 \pm \left[ \arcsen \left(\frac{\sqrt{\rho^2-C^2}}{\rho \sqrt{1+4a^2C^2}}\right) + \right. \\
+        &\quad \left. + 2aC \operatorname{arctanh} \left(\frac{2a\sqrt{\rho^2-C^2}}{\sqrt{1+4a^2\rho^2}}\right) \right]
+    \end{split}
+\end{equation}
+Que es la ecuación que se buscaba. $\qed$
+
+\noindent \textbf{Mediciones Extra}
+
+\begin{figure}[H]
+    \label{distancias}
+    \centering
+    \includegraphics[width=0.5\linewidth]{distancias.png}
+    \caption{Imagen para medir las longitudes de las geodésicas.}
+\end{figure}
+
+\noindent \textbf{Anexos Digitales}
+
+\noindent \href{https://uvggt-my.sharepoint.com/:f:/r/personal/gar24110_uvg_edu_gt/Documents/Documentos/Semestre%206/Mec%C3%A1nica%202/Laboratorio?d=we6d1ddb13e2246bca54f156385b7af0f&csf=1&web=1&e=FXih67}{Enlace a la carpeta.}
+\end{multicols*}
+\end{document}
